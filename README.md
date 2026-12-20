@@ -1,34 +1,20 @@
 # Hypnatiq Network Observatory
 
-HypNO is my Windows endpoint and network-investigation project. I built it to connect unfamiliar network activity to the responsible Windows application, keep the evidence together, and explain what should be reviewed before a firewall decision is made.
+I built HypNO because I kept seeing unfamiliar network connections on my Windows PC. I wanted to know which application opened each connection and what I should check before deciding whether to block it.
 
-## What I worked on
+[Visit the HypNO project website](https://hyp-no.netlify.app/)
 
-This project brings together the parts of endpoint and network support that I want to keep building on: process attribution, TCP and UDP review, packet evidence, DNS and destination context, publisher and signature checks, Windows Firewall decisions, repeatable testing, and clear escalation notes.
+## How I investigate a connection
 
-I use HypNO to take an unfamiliar connection, organize the evidence, state what remains unknown, and document the next safe action.
+I start with the time, destination and port. I check which process or service Windows can identify and compare that information with the packet capture. When I can find the executable, I also check its publisher and digital signature.
 
-## Why I created HypNO
-
-The project began while I was learning how applications communicate through inbound and outbound network connections on Windows.
-
-I worked with Windows Firewall, Simplewall, endpoint-protection tools, packet captures, and IP-intelligence services to investigate unfamiliar activity. I learned that seeing an IP address, firewall rule, or security alert was rarely enough to understand what had actually happened.
-
-I still needed to answer several connected questions:
-
-1. Which process or application initiated the connection?
-2. What was observed directly on the computer?
-3. What did external intelligence sources report?
-4. Is the activity expected, suspicious, known malicious, or still unresolved?
-5. What action does the available evidence justify?
-
-HypNO grew from the workflow I developed to answer those questions consistently.
+An IP address can tell me where traffic went. Identifying the application takes more evidence. I keep what I observed on the PC separate from what outside services report. If I can’t match a connection to a process, I record what’s missing and what I would check next.
 
 ## What HypNO is
 
 HypNO is a Windows network-observation and investigation project. It connects live TCP and UDP activity and imported PCAP or PCAPNG captures to the responsible process, service, executable, publisher, and digital signature when Windows can provide that identity.
 
-Optional integrations add context from sources such as:
+I use the following optional tools and services to review packet and destination details.
 
 - VirusTotal
 - AbuseIPDB
@@ -93,13 +79,13 @@ HypNO shows the source and limits of each result so the user can make a reviewed
 - Local databases, machine paths, private endpoints, and test captures
 - Any material that could expose a real system or enable an unsafe security-control change without review
 
-This public repository explains the problem, product direction, safety model, and selected interface design. It is not a source release.
+I keep the source code private. This repository explains how I review connections and includes selected examples from development.
 
 ## Current status
 
-The repository includes selected screenshots of the HypNO 0.80 development interface and the direction of the product. They do not prove that every screen is active in an installed build, that every connection can be attributed, that an online lookup proves safety, or that the application is production-ready.
+The screenshots show the HypNO 0.80 development interface. They illustrate how I review a connection. Some connections still need additional evidence to identify the application. An outside reputation check alone cannot establish that a connection is safe.
 
-The public project name is **Hypnatiq Network Observatory**. The Windows application is called **HypNO**. They are two names for the same project, not separate products.
+Hypnatiq Network Observatory is the project name. I call the Windows application HypNO. These examples illustrate a development build. They do not establish production readiness.
 
 ## Where to start
 
@@ -108,13 +94,9 @@ The public project name is **Hypnatiq Network Observatory**. The Windows applica
 3. Review [screenshots/README.md](https://github.com/hypnatiq/hypnatiq-network-observatory/blob/main/screenshots/README.md) and the seven selected screenshots.
 4. Read [docs/publication-review.md](https://github.com/hypnatiq/hypnatiq-network-observatory/blob/main/docs/publication-review.md) before adding source material or captures.
 
-## What this project says about my work
+## What I learned
 
-This project shows how I investigate an unfamiliar technical problem, validate the evidence, document uncertainty, test safely, and turn the result into a repeatable support workflow.
-
-The public repository documents the product direction, investigation model, safety boundaries, and selected interface examples. Private source code, internal decision logic, provider credentials, and sensitive machine evidence are intentionally excluded.
-
-I use the project to demonstrate my own application design, network-investigation, testing, and technical-documentation work.
+When I hand off a connection for review, I want the next person to know what I saw, where the information came from and which question is still open. I designed HypNO to keep those details with the decision and the steps to undo a firewall change.
 
 Copyright 2026 Hanzley Philippeaux. See [LICENSE.md](https://github.com/hypnatiq/hypnatiq-network-observatory/blob/main/LICENSE.md) and [SECURITY.md](https://github.com/hypnatiq/hypnatiq-network-observatory/blob/main/SECURITY.md).
 
