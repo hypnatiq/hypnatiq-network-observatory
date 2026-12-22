@@ -1,12 +1,14 @@
 # Hypnatiq Network Observatory
 
-I built HypNO to answer a question I kept asking while troubleshooting my Windows PC. Which application opened this connection? I wanted to see the process, the destination and the time together so I could decide what to check next before blocking anything.
+I built HypNO to help me answer a question that comes up when I troubleshoot Windows. Which application opened this network connection?
+
+I compare the time, destination and port in a packet capture with the process or service Windows identifies. If I can’t match them, I keep the question open. The screenshots below show how I review a connection in a development build.
 
 [Visit the HypNO project website](https://hyp-no.netlify.app/)
 
 ## How I investigate a connection
 
-I start with the time, destination and port. I check which process or service Windows can identify and compare that information with the packet capture. When I can find the executable, I also check its publisher and digital signature.
+Once I find the executable, I check its publisher and digital signature.
 
 An IP address can tell me where traffic went. Identifying the application takes more evidence. I keep what I observed on the PC separate from what outside services report. If I can’t match a connection to a process, I record what’s missing and what I would check next.
 
