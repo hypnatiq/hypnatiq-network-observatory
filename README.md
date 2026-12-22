@@ -1,6 +1,6 @@
 # Hypnatiq Network Observatory
 
-I built HypNO because I kept seeing unfamiliar network connections on my Windows PC. I wanted to know which application opened each connection and what I should check before deciding whether to block it.
+I built HypNO to answer a question I kept asking while troubleshooting my Windows PC. Which application opened this connection? I wanted to see the process, the destination and the time together so I could decide what to check next before blocking anything.
 
 [Visit the HypNO project website](https://hyp-no.netlify.app/)
 
